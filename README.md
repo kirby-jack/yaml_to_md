@@ -186,4 +186,4 @@ I maintain YAML-driven, conditional taxonomies for hierarchical information syst
 
 ---
 
-[LinkedIn](https://www.linkedin.com/in/kirby-jack/)
+[![LinkedIn](https://img.shields.io/badge/linkedin-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/kirby-jack/)
