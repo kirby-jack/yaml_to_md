@@ -2,7 +2,7 @@
 
 This helper turns one or more YAML files into a Markdown string using an **f-string style** template.
 
-You write `output_structure` using `{key}` placeholders (like `{title}`, `{definition}`, `{includes}`, `{excludes}`, etc.). The function loads each YAML file as a `dict`, then substitutes placeholders with YAML values:
+You write `output_structure` using `{key}` placeholders (like `{title}`, `{definition}`, `{includes}`, `{excludes}`, etc.). The function loads each YAML file as a `dict`, then substitutes placeholders with YAML values. **`yaml_files`** can be a list of paths or a single directory path—for a directory, all `*.yaml` files in it are loaded in sorted order.
 
 - **Scalars** (strings/numbers/bools) become plain text.
 - **Lists** become Markdown bullet lines.

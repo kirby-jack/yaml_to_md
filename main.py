@@ -7,7 +7,7 @@ from typing import Any, Iterable
 import yaml
 
 def create_string_from_yaml_files(
-    yaml_files: list[str],
+    yaml_files: list[str] | str,
     output_structure: str,
     include_key_names: bool = True,
     *,
@@ -15,7 +15,7 @@ def create_string_from_yaml_files(
     separator: str = "\n\n---\n\n",
 ) -> str:
     """
-    Render Markdown from a list of YAML files using a f-string style ``{key}`` template.
+    Render Markdown from a list of YAML files (or a single directory path) using a f-string style ``{key}`` template.
 
     You provide a template string (``output_structure``) containing placeholders
     like ``{title}`` and ``{includes}``. This function loads each YAML file as a
@@ -34,7 +34,7 @@ def create_string_from_yaml_files(
       missing in *any* provided YAML file.
 
     Args:
-        yaml_files: Paths to YAML files to load.
+        yaml_files: List of paths to YAML files, or a single path to a directory. When a directory is given, all ``*.yaml`` files in that directory are loaded in sorted order.
         output_structure: Template containing ``{identifier}`` placeholders.
         include_key_names: Whether to render ``key:`` labels when a placeholder is replaced.
         strict: Whether to raise on missing placeholder keys.
@@ -43,6 +43,15 @@ def create_string_from_yaml_files(
     Returns:
         A single Markdown string containing the rendered output for all YAML files.
     """
+
+    # Normalize: allow single path or directory
+    if isinstance(yaml_files, str):
+        p = Path(yaml_files)
+        if p.is_dir():
+            yaml_files = sorted(p.glob("*.yaml"))
+            yaml_files = [str(x) for x in yaml_files]
+        else:
+            yaml_files = [yaml_files]
 
     placeholder_re = re.compile(r"{([A-Za-z_][A-Za-z0-9_]*)}")
 
