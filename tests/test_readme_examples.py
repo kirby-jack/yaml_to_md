@@ -83,6 +83,15 @@ class TestReadmeExamples(unittest.TestCase):
         )
         self.assertEqual(md, EXPECTED_EXAMPLE_2)
 
+    def test_yaml_files_accepts_directory_path(self):
+        """Passing a directory to yaml_files loads all *.yaml files in sorted order and produces the same output as a list of paths."""
+        md = create_string_from_yaml_files(
+            yaml_files=str(TESTS_DIR),
+            output_structure="{label_id}: {definition}",
+            include_key_names=False,
+        )
+        self.assertEqual(md, EXPECTED_EXAMPLE_1)
+
 
 if __name__ == "__main__":
     unittest.main()
