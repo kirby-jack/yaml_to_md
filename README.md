@@ -39,17 +39,18 @@ from yaml_to_md import create_string_from_yaml_files
 
 md = create_string_from_yaml_files(
     yaml_files=[
-        "tests/generic_taxonomy_1.yaml",
-        "tests/generic_taxonomy_2.yaml",
+        "yaml_to_md/tests/generic_taxonomy_1.yaml",
+        "yaml_to_md/tests/generic_taxonomy_2.yaml",
     ],
-    output_structure="{label_id}: {definition}",
+    output_structure="- {label_id}: {definition}",
     include_key_names=False,
+    separator="\n"
 )
 print(md)
 ```
 
-Where:
-`**generic_taxonomy_1.yaml**`
+Where:  
+`generic_taxonomy_1.yaml`
 
 ```yaml
 label_id: macro_economy
@@ -72,8 +73,8 @@ boundary_rules:
   - etc...
 ```
 
-Where:
-`**generic_taxonomy_2.yaml**`
+Where:  
+`generic_taxonomy_2.yaml`
 
 ```yaml
 label_id: legal_regulatory
@@ -96,7 +97,14 @@ boundary_rules:
   - etc...
 ```
 
-Example output (generic/lorem ipsum):
+Example output:
+
+```text
+- macro_economy: Use this taxonomy for events about economy-wide macroeconomic conditions, macro data releases, and monetary/financial conditions (rates, inflation, growth, jobs, credit, FX).
+- legal_regulatory: Use this taxonomy for events about specific legal, judicial, or regulatory enforcement actions and proceedings (excluding M&A control transactions).
+```
+
+**Note**: if `separator: str = "\n\n---\n\n",` (default value), then output is:
 
 ```text
 macro_economy: Use this taxonomy for events about economy-wide macroeconomic conditions, macro data releases, and monetary/financial conditions (rates, inflation, growth, jobs, credit, FX).
@@ -124,10 +132,10 @@ from yaml_to_md import create_string_from_yaml_files
 
 md = create_string_from_yaml_files(
     yaml_files=[
-        "tests/generic_taxonomy_1.yaml",
-        "tests/generic_taxonomy_2.yaml",
+        "yaml_to_md/tests/generic_taxonomy_1.yaml",
+        "yaml_to_md/tests/generic_taxonomy_2.yaml",
     ],
-    output_structure="{title}\n{definition}\n{includes}\n{excludes}\n",
+    output_structure="{title}\n\n{definition}\n\n{includes}\n\n{excludes}\n",
     include_key_names=True,
 )
 print(md)
@@ -178,4 +186,4 @@ I maintain YAML-driven, conditional taxonomies for hierarchical information syst
 
 ---
 
-[![LinkedIn](https://img.shields.io/badge/linkedin-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/kirby-jack/)
+[LinkedIn](https://www.linkedin.com/in/kirby-jack/)
