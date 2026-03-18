@@ -1,0 +1,18 @@
+label_id: legal_regulatory
+title: Legal & Regulatory Enforcement (Non-M&A)
+version: "1.0"
+status: active
+definition: >
+  Use this taxonomy for events about specific legal, judicial, or regulatory enforcement actions and proceedings (excluding M&A control transactions).
+includes:
+  - lawsuits filed against/by the subject (antitrust/competition, IP/patent, consumer, contract, employment, securities, etc.)
+  - formal regulatory investigations or probes naming the subject (EU Commission, DOJ/FTC, CMA, state AGs, etc.)
+  - etc...
+excludes:
+  - mergers/acquisitions deal regulation or approvals/blocks tied to a control transaction (use mergers_acquisitions; this can be secondary if needed)
+  - broad laws/regulations/bills/mandates of general applicability, even if the subject is mentioned as impacted (use policy_legislation_geopolitics)
+  - etc...
+boundary_rules:
+  - If the main event is an subject-specific legal/regulatory step (lawsuit, probe, subpoena, fine, injunction, ruling, compliance order), use this label as primary.
+  - If the main event is a sector-wide bill/law/regulation being proposed/passed/implemented and the subject is only an impacted firm/commentator, use policy_legislation_geopolitics.
+  - etc...

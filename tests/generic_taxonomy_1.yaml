@@ -1,0 +1,18 @@
+label_id: macro_economy
+title: Macro Economy & Financial Conditions
+version: "1.0"
+status: active
+definition: >
+  Use this taxonomy for events about economy-wide macroeconomic conditions, macro data releases, and monetary/financial conditions
+  (rates, inflation, growth, jobs, credit, FX).
+includes:
+  - central bank decisions and communication affecting rates/yields (Fed, ECB, BoE, PBOC, etc.)
+  - inflation prints and inflation expectations (CPI/PCE) affecting consumer spending or discount rates
+  - etc...
+excludes:
+  - broad government policy/legislation/regulation, trade restrictions, sanctions/export controls, or geopolitical conflicts (use policy_legislation_geopolitics)
+  - etc...
+boundary_rules:
+  - If the event is a macro data release or central-bank decision (rates/inflation/growth/jobs/credit/FX), use this label.
+  - If the event is a law/regulation/bill, trade restriction, sanctions/export controls, or a geopolitical event, use policy_legislation_geopolitics (not this label).
+  - etc...
